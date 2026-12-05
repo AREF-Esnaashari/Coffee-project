@@ -7,6 +7,7 @@ const mongoose = await connectDB();
 const client = mongoose.connection.getClient();
 
 const options = {
+  trustedOrigins: ['https://coffee-project-brown.vercel.app'],
   database: mongodbAdapter(client.db(), { client }),
   emailAndPassword: { enabled: true },
   user: {
