@@ -1,56 +1,56 @@
-'use client';
+"use client";
 
 /* eslint-disable @next/next/no-img-element */
-import React, { useEffect, useState } from 'react';
-import { UploadButton } from '@/lib/upImage/uploadthing';
-import { ImagePlus, PackagePlus, Sparkles } from 'lucide-react';
+import React, { useEffect, useState } from "react";
+import { UploadButton } from "@/lib/upImage/uploadthing";
+import { ImagePlus, PackagePlus, Sparkles } from "lucide-react";
 
 type CategoryRow = { _id: string; name_category: string };
 
 export default function NewProductPage() {
   const [categories, setCategories] = useState<CategoryRow[]>([]);
-  const [name, setName] = useState('');
-  const [image, setImage] = useState('');
-  const [price, setPrice] = useState('');
-  const [description, setDescription] = useState('');
-  const [category, setCategory] = useState('');
-  const [message, setMessage] = useState('');
+  const [name, setName] = useState("");
+  const [image, setImage] = useState("");
+  const [price, setPrice] = useState("");
+  const [description, setDescription] = useState("");
+  const [category, setCategory] = useState("");
+  const [message, setMessage] = useState("");
 
   useEffect(() => {
-    fetch('/api/categories')
+    fetch("/api/categories")
       .then((r) => r.json())
       .then(setCategories);
   }, []);
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    setMessage('');
+    setMessage("");
 
-    const res = await fetch('/api/products', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+    const res = await fetch("/api/products", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         name,
         image,
         price: Number(price),
         description,
         category,
-        slug: name.trim().toLowerCase().replaceAll(' ', '-'),
+        slug: name.trim().toLowerCase().replaceAll(" ", "-"),
       }),
     });
 
     const data = await res.json().catch(() => null);
 
     if (!res.ok) {
-      setMessage(data?.error ?? 'Could not create the product');
+      setMessage(data?.error ?? "Could not create the product");
       return;
     }
 
-    setMessage('Product created successfully');
-    setName('');
-    setImage('');
-    setPrice('');
-    setDescription('');
+    setMessage("Product created successfully");
+    setName("");
+    setImage("");
+    setPrice("");
+    setDescription("");
   }
 
   const selectedCategory = categories.find((c) => c._id === category);
@@ -65,15 +65,15 @@ export default function NewProductPage() {
           New product
         </h1>
         <p className="mt-2 max-w-xl text-sm text-muted-foreground">
-          Add a new drink or pastry to the menu. Upload a photo, set the price and choose a
-          category.
+          Add a new drink or pastry to the menu. Upload a photo, set the price
+          and choose a category.
         </p>
       </div>
 
-      <div className="mt-8 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="mt-8 grid w-full min-w-0 grid-cols-1 gap-6 lg:grid-cols-[1.1fr_0.9fr]">
         <form
           onSubmit={handleSubmit}
-          className="flex flex-col gap-6 rounded-3xl border border-border bg-card p-6 sm:p-8"
+          className="min-w-0 w-full flex flex-col gap-6 rounded-3xl border border-border bg-card p-6 sm:p-8"
         >
           <div className="grid gap-5 sm:grid-cols-2">
             <div className="flex flex-col gap-2">
@@ -116,10 +116,12 @@ export default function NewProductPage() {
                 </span>
                 <div className="text-sm">
                   <p className="font-semibold">Upload a square photo</p>
-                  <p className="text-xs text-muted-foreground">JPG or PNG, at least 800px</p>
+                  <p className="text-xs text-muted-foreground">
+                    JPG or PNG, at least 800px
+                  </p>
                 </div>
               </div>
-              <div className="mt-4">
+              <div className="w-full p-2 min-w-0 sm:w-auto">
                 <UploadButton
                   endpoint="productImage"
                   onClientUploadComplete={(res) => {
@@ -140,7 +142,10 @@ export default function NewProductPage() {
           </div>
 
           <div className="flex flex-col gap-2">
-            <label htmlFor="product-description" className="text-sm font-semibold">
+            <label
+              htmlFor="product-description"
+              className="text-sm font-semibold"
+            >
               Description
             </label>
             <textarea
@@ -201,7 +206,7 @@ export default function NewProductPage() {
               {image ? (
                 <img
                   src={image}
-                  alt={name || 'Product preview'}
+                  alt={name || "Product preview"}
                   className="aspect-[4/5] w-full object-cover"
                 />
               ) : (
@@ -211,23 +216,26 @@ export default function NewProductPage() {
               )}
               <div className="p-4">
                 <div className="flex items-start justify-between gap-2">
-                  <p className="font-display text-lg font-bold">{name || 'Product name'}</p>
+                  <p className="font-display text-lg font-bold">
+                    {name || "Product name"}
+                  </p>
                   <span className="font-accent text-xl text-foreground">
-                    ${price ? Number(price).toLocaleString('en-US') : '0'}
+                    ${price ? Number(price).toLocaleString("en-US") : "0"}
                   </span>
                 </div>
                 <p className="mt-1 line-clamp-2 text-sm text-muted-foreground">
-                  {description || 'A short, tempting description will appear here.'}
+                  {description ||
+                    "A short, tempting description will appear here."}
                 </p>
                 <p className="mt-3 inline-flex rounded-full bg-secondary px-2.5 py-1 text-[11px] font-semibold text-muted-foreground">
-                  {selectedCategory?.name_category ?? 'Category'}
+                  {selectedCategory?.name_category ?? "Category"}
                 </p>
               </div>
             </div>
 
             <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
-              Tip: keep descriptions to one or two sentences — the best menu copy is the kind you
-              can almost taste.
+              Tip: keep descriptions to one or two sentences — the best menu
+              copy is the kind you can almost taste.
             </p>
           </div>
         </aside>
